@@ -1,0 +1,74 @@
+# Generic
+*.log
+*.tmp
+*.swp
+*.seed
+*.pid
+*.db
+*.sqlite3
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment / secrets
+.env
+.env.*.local
+secrets/
+secrets/*.key
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+env/
+venv/
+.venv/
+ENV/
+env.bak/
+pip-wheel-metadata/
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Build / packaging
+dist/
+build/
+coverage/
+coverage.xml
+.nyc_output/
+
+# Docker
+docker-compose.override.yml
+.docker/
+
+# IDEs / editors
+.vscode/
+.idea/
+*.iml
+*.sublime-project
+*.sublime-workspace
+
+# Logs / temp
+logs/
+tmp/
+temp/
+.cache/
+
+# Optional: ignore compiled assets (uncomment if applicable)
+# public/assets/
+# static/build/
