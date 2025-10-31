@@ -2,8 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { Slider } from "../ui/slider";
+import { useAppDispatch } from "@/store/hoooks";
+import { placeOrderAction } from "@/features/order/place-order/place-order.action";
 
 const BuySell = () => {
+  const dispatch = useAppDispatch();
+
   const [price, setPrice] = useState<string>("");
   const [quantity, setQuantity] = useState<string>("");
   const [orderValue, setOrderValue] = useState<string>("");
@@ -317,14 +321,24 @@ const BuySell = () => {
                 </div>
 
                 <div className="flex flex-col gap-4">
-                  <a
+                  <button
                     className={`inline-flex justify-center focus:none items-center text-center font-semibold hover:opacity-90 focus:ring-blue-200 focus:outline-hidden disabled:opacity-80 disabled:hover:opacity-80 text-button-primary-text ${
                       isBuying ? " bg-[#00C278]" : "bg-[#FD4B4E]"
                     } h-12 rounded-xl px-4 py-2 text-[#14151B]`}
-                    href="/signup"
+                    onClick={() =>
+                      dispatch(
+                        placeOrderAction({
+                          channel: "BTC",
+                          type: isBuying ? "buy" : "sell",
+                          price: parseFloat(price),
+                          quantity: parseFloat(quantity),
+                          orderValue: parseFloat(orderValue),
+                        })
+                      )
+                    }
                   >
                     Place Order
-                  </a>
+                  </button>
                 </div>
               </div>
             </div>
