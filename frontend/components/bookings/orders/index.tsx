@@ -9,9 +9,12 @@ const Orders = () => {
   const handelRecenter = () => {
     const container = containerRef.current?.parentElement;
     if (container) {
-      const middleScroll =
-        (container.scrollHeight - container.clientHeight) / 2;
-      container.scrollTop = middleScroll;
+      const centerMarker = containerRef.current?.querySelector(
+        ".sticky"
+      ) as HTMLElement | null;
+      if (centerMarker) {
+        centerMarker.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
     }
   };
 

@@ -246,7 +246,7 @@ const BuySell = () => {
                     data-orientation="horizontal"
                     style={{ position: "relative", touchAction: "none" }}
                   >
-                    <Slider defaultValue={[50]} max={100} step={1} />
+                    <Slider defaultValue={[100]} max={100} step={1} />
 
                     <div className="flex justify-between flex-row mt-2">
                       <p className="text-med-emphasis font-normal pl-1 text-xs">
