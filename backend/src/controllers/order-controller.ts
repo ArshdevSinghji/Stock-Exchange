@@ -6,7 +6,5 @@ export const getOrders = async (req: Request, res: Response) => {
 
 export const placeOrder = async (req: Request, res: Response) => {
   const payload = req.body;
-  console.log("Order payload:", payload);
-
-  res.status(201).json({ message: "Order placed successfully" });
+  res.status(201).json({ message: "Order placed successfully", payload });
 };
